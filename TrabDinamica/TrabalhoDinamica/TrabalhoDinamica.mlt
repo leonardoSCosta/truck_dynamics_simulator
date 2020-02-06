@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C" version="6.17.0" title="Shotcut version 19.10.20" producer="main_bin">
+  <profile description="HD 1080p 25 fps" width="1280" height="720" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="60" frame_rate_den="1" colorspace="709"/>
+  <playlist id="main_bin">
+    <property name="xml_retain">1</property>
+  </playlist>
+  <producer id="black" in="00:00:00.000" out="00:11:32.917">
+    <property name="length">00:11:32.933</property>
+    <property name="eof">pause</property>
+    <property name="resource">0</property>
+    <property name="aspect_ratio">1</property>
+    <property name="mlt_service">color</property>
+    <property name="mlt_image_format">rgb24a</property>
+    <property name="set.test_audio">0</property>
+  </producer>
+  <playlist id="background">
+    <entry producer="black" in="00:00:00.000" out="00:11:32.917"/>
+  </playlist>
+  <producer id="producer0" title="Anonymous Submission" in="00:00:00.000" out="00:00:40.817">
+    <property name="length">00:00:40.833</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/TrabalhoDinamica_2Intro</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T21:58:11</property>
+    <property name="shotcut:hash">5197fbfd45e4e9bcfbfaa1e99c98efa9</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">TrabalhoDinamica_2Intro</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist0">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V1</property>
+    <property name="shotcut:lock">1</property>
+    <entry producer="producer0" in="00:00:00.000" out="00:00:32.200"/>
+  </playlist>
+  <producer id="producer1" title="Anonymous Submission" in="00:00:00.000" out="00:02:55.517">
+    <property name="length">00:02:55.533</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/TrabalhoDinamica_2ModPiloto</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:02:15</property>
+    <property name="shotcut:hash">c8482bef3206f36a1025fe9bd794cacb</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">TrabalhoDinamica_2ModPiloto</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist1">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V2</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:00:32.100"/>
+    <entry producer="producer1" in="00:00:00.000" out="00:01:21.833"/>
+  </playlist>
+  <producer id="producer2" title="Anonymous Submission" in="00:00:00.000" out="00:00:42.267">
+    <property name="length">00:00:42.283</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/Controlador</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:39:14</property>
+    <property name="shotcut:hash">e3829fd7ecf89b815d7eeeea85d47ecb</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">Controlador</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist2">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V3</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:01:53.833"/>
+    <entry producer="producer2" in="00:00:00.000" out="00:00:42.267"/>
+  </playlist>
+  <producer id="producer3" title="Anonymous Submission" in="00:00:00.000" out="00:02:55.517">
+    <property name="length">00:02:55.533</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/TrabalhoDinamica_2ModPiloto</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:02:15</property>
+    <property name="shotcut:hash">c8482bef3206f36a1025fe9bd794cacb</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">TrabalhoDinamica_2ModPiloto</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <producer id="producer4" title="Anonymous Submission" in="00:00:00.000" out="00:02:55.517">
+    <property name="length">00:02:55.533</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/TrabalhoDinamica_2ModPiloto</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:02:15</property>
+    <property name="shotcut:hash">c8482bef3206f36a1025fe9bd794cacb</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">TrabalhoDinamica_2ModPiloto</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist3">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V4</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:02:35.500"/>
+    <entry producer="producer3" in="00:01:41.500" out="00:01:59.383"/>
+    <entry producer="producer4" in="00:02:08.633" out="00:02:55.517"/>
+  </playlist>
+  <producer id="producer5" title="Anonymous Submission" in="00:00:00.000" out="00:00:43.133">
+    <property name="length">00:00:43.150</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/InicioCodigo</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:44:05</property>
+    <property name="shotcut:hash">7f45667f34e6c12c485226691f2e3609</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">InicioCodigo</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist4">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V5</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:03:40.283"/>
+    <entry producer="producer5" in="00:00:00.000" out="00:00:43.133"/>
+  </playlist>
+  <producer id="producer6" title="Anonymous Submission" in="00:00:00.000" out="00:01:25.200">
+    <property name="length">00:01:25.217</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/Cenario1</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:47:16</property>
+    <property name="shotcut:hash">5a82a9a39adbc9f0801b1f82d6999db1</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">Cenario1</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist5">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V6</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:04:23.383"/>
+    <entry producer="producer6" in="00:00:00.000" out="00:01:25.200"/>
+  </playlist>
+  <producer id="producer7" title="Anonymous Submission" in="00:00:00.000" out="00:01:05.667">
+    <property name="length">00:01:05.683</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/Cenario2</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:55:29</property>
+    <property name="shotcut:hash">5fbdff471f5875196b2390c4df530019</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">Cenario2</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist6">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V7</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:05:48.300"/>
+    <entry producer="producer7" in="00:00:00.000" out="00:01:04.483"/>
+  </playlist>
+  <producer id="producer8" title="Anonymous Submission" in="00:00:00.000" out="00:01:28.233">
+    <property name="length">00:01:28.250</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/Cenario3</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T22:57:24</property>
+    <property name="shotcut:hash">b9b7a7677030efe859e3c546e87a4010</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">Cenario3</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist7">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V8</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:06:52.133"/>
+    <entry producer="producer8" in="00:00:00.000" out="00:01:28.233"/>
+  </playlist>
+  <producer id="producer9" title="Anonymous Submission" in="00:00:00.000" out="00:01:39.250">
+    <property name="length">00:01:39.267</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/InicioCenario4</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T23:06:05</property>
+    <property name="shotcut:hash">a88380c388d0b483d4e970dcf758699b</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">InicioCenario4</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <producer id="producer10" title="Anonymous Submission" in="00:00:00.000" out="00:00:28.450">
+    <property name="length">00:00:28.467</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/SimulacaoCenario4</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T23:09:00</property>
+    <property name="shotcut:hash">2787d1ad97397f91eece71e03b3c05cc</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">SimulacaoCenario4</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <tractor id="tractor0" title="Anonymous Submission" global_feed="1" in="00:00:00.000" out="00:00:00.017">
+    <property name="shotcut:transition">lumaMix</property>
+    <track producer="producer9" in="00:01:03.417" out="00:01:03.433"/>
+    <track producer="producer10" in="00:00:00.000" out="00:00:00.017"/>
+    <transition id="transition0" out="00:00:00.017">
+      <property name="a_track">0</property>
+      <property name="b_track">1</property>
+      <property name="factory">loader</property>
+      <property name="mlt_service">luma</property>
+    </transition>
+    <transition id="transition1" out="00:00:00.017">
+      <property name="a_track">0</property>
+      <property name="b_track">1</property>
+      <property name="start">-1</property>
+      <property name="accepts_blanks">1</property>
+      <property name="mlt_service">mix</property>
+    </transition>
+  </tractor>
+  <playlist id="playlist8">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V9</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:08:20.067"/>
+    <entry producer="producer9" in="00:00:00.000" out="00:01:03.400"/>
+    <entry producer="tractor0" in="00:00:00.000" out="00:00:00.017"/>
+    <entry producer="producer10" in="00:00:00.033" out="00:00:28.450"/>
+  </playlist>
+  <producer id="producer11" title="Anonymous Submission" in="00:00:00.000" out="00:01:41.667">
+    <property name="length">00:01:41.683</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/leonardo/Vídeos/TrabDinamica/Conclusao</property>
+    <property name="audio_index">1</property>
+    <property name="video_index">0</property>
+    <property name="mute_on_pause">0</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="seekable">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="creation_time">2019-11-11T23:18:40</property>
+    <property name="shotcut:hash">18ef63dca585bb22823e94f99af7d1d9</property>
+    <property name="ignore_points">0</property>
+    <property name="shotcut:caption">Conclusao</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="global_feed">1</property>
+    <property name="xml">was here</property>
+  </producer>
+  <playlist id="playlist9">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V10</property>
+    <property name="shotcut:lock">1</property>
+    <blank length="00:09:51.250"/>
+    <entry producer="producer11" in="00:00:00.000" out="00:01:41.667"/>
+  </playlist>
+  <tractor id="tractor1" title="Shotcut version 19.10.20" global_feed="1" in="00:00:00.000" out="00:11:32.917">
+    <property name="shotcut">1</property>
+    <property name="shotcut:projectAudioChannels">2</property>
+    <property name="shotcut:projectFolder">1</property>
+    <track producer="background"/>
+    <track producer="playlist0"/>
+    <track producer="playlist1"/>
+    <track producer="playlist2"/>
+    <track producer="playlist3"/>
+    <track producer="playlist4"/>
+    <track producer="playlist5"/>
+    <track producer="playlist6"/>
+    <track producer="playlist7"/>
+    <track producer="playlist8"/>
+    <track producer="playlist9"/>
+    <transition id="transition2">
+      <property name="a_track">0</property>
+      <property name="b_track">1</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition3">
+      <property name="a_track">0</property>
+      <property name="b_track">1</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">1</property>
+    </transition>
+    <transition id="transition4">
+      <property name="a_track">0</property>
+      <property name="b_track">2</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition5">
+      <property name="a_track">1</property>
+      <property name="b_track">2</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition6">
+      <property name="a_track">0</property>
+      <property name="b_track">3</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition7">
+      <property name="a_track">1</property>
+      <property name="b_track">3</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition8">
+      <property name="a_track">0</property>
+      <property name="b_track">4</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition9">
+      <property name="a_track">1</property>
+      <property name="b_track">4</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition10">
+      <property name="a_track">0</property>
+      <property name="b_track">5</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition11">
+      <property name="a_track">1</property>
+      <property name="b_track">5</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition12">
+      <property name="a_track">0</property>
+      <property name="b_track">6</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition13">
+      <property name="a_track">1</property>
+      <property name="b_track">6</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition14">
+      <property name="a_track">0</property>
+      <property name="b_track">7</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition15">
+      <property name="a_track">1</property>
+      <property name="b_track">7</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition16">
+      <property name="a_track">0</property>
+      <property name="b_track">8</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition17">
+      <property name="a_track">1</property>
+      <property name="b_track">8</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition18">
+      <property name="a_track">0</property>
+      <property name="b_track">9</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition19">
+      <property name="a_track">1</property>
+      <property name="b_track">9</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+    <transition id="transition20">
+      <property name="a_track">0</property>
+      <property name="b_track">10</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition21">
+      <property name="a_track">1</property>
+      <property name="b_track">10</property>
+      <property name="version">0.9</property>
+      <property name="mlt_service">frei0r.cairoblend</property>
+      <property name="disable">0</property>
+    </transition>
+  </tractor>
+</mlt>

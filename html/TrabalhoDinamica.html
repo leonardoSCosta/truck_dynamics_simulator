@@ -1,0 +1,649 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Trabalho de Cinem&aacute;tica e Din&acirc;mica para Automa&ccedil;&atilde;o e Controle</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-11-11"><meta name="DC.source" content="TrabalhoDinamica.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Trabalho de Cinem&aacute;tica e Din&acirc;mica para Automa&ccedil;&atilde;o e Controle</h1><!--introduction--><div><ul><li>Leonardo da Silva Costa</li><li>Jo&atilde;o Pedro Correa Argentin</li><li>Kelven Cleiton Ara&uacute;jo Brand&atilde;o</li><li>Vin&iacute;cius Lemos da Silva</li></ul></div><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#2">Inicializa&ccedil;&atilde;o</a></li><li><a href="#3">Modelo do caminh&atilde;o</a></li><li><a href="#4">Modelo em espaco de estados do caminh&atilde;o.</a></li><li><a href="#5">Modelo de consumo</a></li><li><a href="#6">Modelo de piloto</a></li><li><a href="#7">Modelo de controle de trac&atilde;o do piloto.</a></li><li><a href="#8">Classe utilizada para gerenciar o uso das pistas na simulacao.</a></li><li><a href="#9">Defini&ccedil;&atilde;o dos cen&aacute;rios e vari&aacute;veis</a></li><li><a href="#10">Constantes</a></li><li><a href="#11">Parametros de Integracao</a></li><li><a href="#12">Simulac&atilde;o Cenario 1 - Par&acirc;metro de varia&ccedil;&atilde;o - &Acirc;ngulo da pista [1~20] [graus]</a></li><li><a href="#13">Simulac&atilde;o Cenario 2 - Par&acirc;metro de variac&atilde;o - Amplitude da pista [20~115] [m]</a></li><li><a href="#14">Simulac&atilde;o Cenario 3 - Par&acirc;metro de varia&ccedil;&atilde;o - &Acirc;ngulo da pista [1~15] [graus]</a></li><li><a href="#15">Simulac&atilde;o Cenario 4 - Par&acirc;metro de varia&ccedil;&atilde;o - Velocidade do caminh&atilde;o [40~120] [km/h]</a></li><li><a href="#16">Funcoes auxiliares</a></li></ul></div><p><b>Sprinter Chassi - Modelo 2015</b></p><p><img vspace="5" hspace="5" src="/home/leonardo/Din/Sprinter.png" alt=""> </p><h2 id="2">Inicializa&ccedil;&atilde;o</h2><pre class="codeinput">clear <span class="string">all</span>; close <span class="string">all</span>; clc;
+load <span class="string">stretchDataRJPA.mat</span>;
+</pre><h2 id="3">Modelo do caminh&atilde;o</h2><p><img vspace="5" hspace="5" src="/home/leonardo/Din/imagemModeloCaminhao.svg" alt=""> </p><p>T &eacute; a for&ccedil;a de tra&ccedil;&atilde;o, D &eacute; a for&ccedil;a de resist&ecirc;ncia aerodin&acirc;mica, G &eacute; a for&ccedil;a peso e N &eacute; a for&ccedil;a normal.</p><p>a = d^2x/dt^2, v = dx/dt e x &eacute; a posi&ccedil;&atilde;o longitudinal do caminh&atilde;o.</p><p>As constantes m, C, &#961;, A e g s&atilde;o massa total, coeficiente de resist&ecirc;ncia aerodin&acirc;mica,</p><p>densidade do ar, proje&ccedil;&atilde;o da &aacute;rea frontal e acelera&ccedil;&atilde;o da gravidade</p><p><img vspace="5" hspace="5" src="/home/leonardo/Din/ModeloCaminhao.svg" alt=""> </p><h2 id="4">Modelo em espaco de estados do caminh&atilde;o.</h2><pre class="language-matlab">
+<span class="keyword">function</span> dz = modeloCaminhao(t,Z, C, rho, A, m, vdes, Pistas, X0)
+<span class="comment">%modeloCaminhao Modelo dinamico do caminhao</span>
+
+g = 9.81; <span class="comment">% Aceleracao da gravidade</span>
+<span class="comment">% T - Tracao do caminhao</span>
+<span class="comment">% K - 1/2 C rho A</span>
+<span class="comment">% m - massa do caminhao</span>
+<span class="comment">% theta - inclina&ccedil;&atilde;o da pista</span>
+K = 0.5*C*rho*A;
+
+T = modeloPiloto(K, vdes, Z(2), t, Z(1), X0);
+
+<span class="comment">% Recebe o valor de inclinac&atilde;o para a pista do cen&aacute;rio atual</span>
+theta = Pistas.pistaCenarioAtual(t,Z(1));
+
+<span class="comment">% Checa se o valor de theta &eacute; v&aacute;lido</span>
+<span class="keyword">if</span> isnan(theta)
+    theta = 0;
+<span class="keyword">end</span>
+
+<span class="comment">% P = T*v</span>
+P = T*Z(2);
+
+<span class="comment">% N&atilde;o regenera energia</span>
+<span class="keyword">if</span> P &lt; 0
+    P = 0;
+<span class="keyword">end</span>
+
+dz = [Z(2);
+      (T - K*Z(2)^2 - m*g*sin(theta))/m;
+      P];
+
+<span class="keyword">end</span>
+
+
+</pre><h2 id="5">Modelo de consumo</h2><p><img vspace="5" hspace="5" src="/home/leonardo/Din/ModeloEnergia.svg" alt=""> </p><h2 id="6">Modelo de piloto</h2><p><img vspace="5" hspace="5" src="/home/leonardo/Din/ModeloPiloto.svg" alt=""> </p><h2 id="7">Modelo de controle de trac&atilde;o do piloto.</h2><pre class="language-matlab">
+<span class="keyword">function</span> T = modeloPiloto(K, vdes, v, t, x, X0)
+<span class="comment">%modeloPiloto Modelo do piloto que controla o caminhao</span>
+Top = K*vdes^2; <span class="comment">% Torque operacional</span>
+Kp = 5000;      <span class="comment">% Ganho proporcional</span>
+Ki = Kp/10;     <span class="comment">% Ganho integral</span>
+Tmax = 110e3/v; <span class="comment">% Tracao maxima do caminhao </span>
+  
+T = Kp*(vdes - v) + Ki*(vdes*t - (x-X0)) +  Top;
+
+<span class="comment">% Limitac&atilde;o da trac&atilde;o m&aacute;xima</span>
+<span class="keyword">if</span> abs(T) &gt; Tmax
+    T = sign(T)*Tmax; 
+<span class="keyword">end</span>
+
+<span class="keyword">end</span>
+
+
+</pre><h2 id="8">Classe utilizada para gerenciar o uso das pistas na simulacao.</h2><pre class="language-matlab">
+<span class="keyword">classdef</span> Pista
+    <span class="comment">%Pista Classe que contem os perfis de pista utilizados</span>
+    <span class="keyword">properties</span>
+        Cenario   <span class="comment">% Define o cen&aacute;rio que esta pista representa</span>
+        Angulo    <span class="comment">% Angulo de inclina&ccedil;&atilde;o da pista do cen&aacute;rio 1</span>
+        Amplitude <span class="comment">% Amplitude da senoide utilizada na pista do cen&aacute;rio 2</span>
+        AnguloMod <span class="comment">% Modulo do angulo da pista do cen&aacute;rio 3</span>
+        tMax      <span class="comment">% Tempo m&aacute;ximo de simula&ccedil;&atilde;o</span>
+        dadosCenario4 <span class="comment">% Dados do cenario 4</span>
+    <span class="keyword">end</span>
+    
+    <span class="keyword">methods</span>
+        <span class="keyword">function</span> theta = inclinacaoCenario1(obj,~)
+            <span class="comment">%inclinacaoCenario1 Retorna a inclinacao da pista 1 [rad]</span>
+            theta = obj.Angulo * pi/180;
+        <span class="keyword">end</span>
+        
+        <span class="keyword">function</span> theta = inclinacaoCenario2(obj,xCam)
+            <span class="comment">%inclinacaoCenario2 Retorna a inclinacao da pista 2 [rad]</span>
+            theta = atan(obj.Amplitude*cos(xCam*1e-3)*1e-3);
+        <span class="keyword">end</span>
+        
+        <span class="keyword">function</span> theta = inclinacaoCenario3(obj,~,xCam)
+            <span class="comment">%inclinacaoCenario3 Retorna a inclinacao da pista 3 [rad]</span>
+            theta = obj.AnguloMod*pi/180*sign((-1)^(floor(xCam/200)));
+        <span class="keyword">end</span>
+        
+        <span class="keyword">function</span> theta = inclinacaoCenario4(obj,xCam)
+            <span class="comment">%inclinacaoCenario4 Retorna a inclinacao da pista 4 [rad]</span>
+            theta = interp1(obj.dadosCenario4.dist,obj.dadosCenario4.slope, xCam);
+        <span class="keyword">end</span>
+        
+        <span class="keyword">function</span> theta = pistaCenarioAtual(obj,t,xCam)
+            <span class="comment">%pistaCenarioAtual Retorna a inclina&ccedil;&atilde;o para a pista do cenario atual</span>
+            <span class="keyword">switch</span> obj.Cenario
+                <span class="keyword">case</span> 1
+                    theta = obj.inclinacaoCenario1(t);
+                <span class="keyword">case</span> 2
+                    theta = obj.inclinacaoCenario2(xCam);
+                <span class="keyword">case</span> 3
+                    theta = obj.inclinacaoCenario3(t,xCam);
+                <span class="keyword">case</span> 4
+                    theta = obj.inclinacaoCenario4(xCam);
+                <span class="keyword">otherwise</span>
+                    theta = 0;
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+
+</pre><h2 id="9">Defini&ccedil;&atilde;o dos cen&aacute;rios e vari&aacute;veis</h2><pre class="codeinput">tempoMaxSimulacao = 1000; <span class="comment">% Tempo m&aacute;ximo de simulac&atilde;o</span>
+Pistas = Pista;
+Pistas.Cenario   = 1 ; <span class="comment">% Cen&aacute;rio Inicial</span>
+Pistas.Angulo    = 1 ; <span class="comment">% 1  Grau</span>
+Pistas.Amplitude = 20; <span class="comment">% 20 Metros</span>
+Pistas.AnguloMod = 1 ; <span class="comment">% 1  Grau</span>
+Pistas.tMax      = tempoMaxSimulacao;
+Pistas.dadosCenario4 = struct(<span class="string">'slope'</span>,stretchDataRJPA.slope(111:190), <span class="string">'dist'</span>,stretchDataRJPA.dist(111:190));
+                              <span class="comment">% Indices 110 - 190 : Primeiro trecho verde</span>
+
+vMin = 40 ; <span class="comment">% Velocidade m&iacute;nima do caminh&atilde;o no cen&aacute;rio 4 [km/h]</span>
+vMax = 120; <span class="comment">% Velocidade m&aacute;xima do caminh&atilde;o no cen&aacute;rio 4 [km/h]</span>
+
+anguloMax    = 20  ; <span class="comment">% Angulo    m&aacute;ximo de simula&ccedil;&atilde;o para o cen&aacute;rio 1</span>
+amplitudeMax = 115 ; <span class="comment">% Amplitude m&aacute;xima de simula&ccedil;&atilde;o para o cen&aacute;rio 2</span>
+anguloModMax = 15  ; <span class="comment">% Angulo    m&aacute;ximo de simula&ccedil;&atilde;o para o cen&aacute;rio 3</span>
+
+<span class="comment">% Inicializac&atilde;o dos vetores para armazenar a energia consumida</span>
+energiaAnguloCenario1     = zeros(anguloMax                                  , 2);
+energiaAmplitudeCenario2  = zeros(length(Pistas.Amplitude : 5 : amplitudeMax), 2);
+energiaAnguloCenario3     = zeros(anguloModMax                               , 2);
+energiaVelocidadeCenario4 = zeros(length(vMin:5:vMax)                        , 2);
+indiceAux = 1;
+
+<span class="comment">% Par&acirc;metros dos gr&aacute;ficos</span>
+set(0,<span class="string">'DefaultAxesColorOrder'</span>,jet(20)); <span class="comment">% Muda a cor</span>
+</pre><h2 id="10">Constantes</h2><pre class="codeinput">C = 0.44065; <span class="comment">% Coeficiente de resistencia aerodinamica [kg/m3]</span>
+rho = 1.22;  <span class="comment">% Densidade do ar [km/m3]</span>
+A = 6.73615; <span class="comment">% Area projetada [m2]</span>
+m = 7000;    <span class="comment">% massa do caminhao [kg]</span>
+</pre><h2 id="11">Parametros de Integracao</h2><pre class="codeinput">tspan = 0 : 1 : tempoMaxSimulacao;<span class="comment">% Simula por tempoMaxSimulacao segundos</span>
+Vdesejada = 60 / 3.6; <span class="comment">% 60 km/h para os cen&aacute;rios 1, 2 e 3</span>
+Z0 = [0 Vdesejada 0]; <span class="comment">% Estado inicial</span>
+<span class="comment">% z = [Posicao Velocidade Energia]</span>
+</pre><h2 id="12">Simulac&atilde;o Cenario 1 - Par&acirc;metro de varia&ccedil;&atilde;o - &Acirc;ngulo da pista [1~20] [graus]</h2><pre class="codeinput">Pistas.Cenario = 1;
+criaGrafico = true;
+
+<span class="keyword">for</span> angulo = Pistas.Angulo : anguloMax
+    [tCenario1,zCenario1] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, Vdesejada, Pistas, Z0(1)), tspan, Z0);
+
+    <span class="comment">% Calcula a tra&ccedil;&atilde;o do operador nos trajetos</span>
+    Toperador1 = calculaTracao(tCenario1, zCenario1, C, rho, A, Vdesejada, Z0(1));
+
+    <span class="comment">% Atualiza a legenda do gr&aacute;fico</span>
+    legendaCenario1{indiceAux} = <span class="string">"&Acirc;ngulo = "</span> + angulo;
+
+    <span class="comment">% Plota os gr&aacute;ficos para os cen&aacute;rios</span>
+    plotarGraficos(zCenario1,tCenario1,Toperador1,<span class="string">"Cenario 1 - Angulo de inclina&ccedil;&atilde;o = "</span>+Pistas.Angulo+<span class="string">"~"</span>+ anguloMax,criaGrafico,legendaCenario1);
+
+    <span class="keyword">if</span> criaGrafico == true
+        criaGrafico = false;
+    <span class="keyword">end</span>
+
+    Pistas.Angulo = angulo;
+
+    energiaAnguloCenario1(indiceAux,:) = [zCenario1(end,3), angulo];
+    indiceAux = indiceAux+1;
+<span class="keyword">end</span>
+
+plotarEnergia(energiaAnguloCenario1, <span class="string">"Cen&aacute;rio 1"</span>, <span class="string">'Energia x Angulo'</span>, <span class="string">'Angulo [graus]'</span>);
+</pre><img vspace="5" hspace="5" src="TrabalhoDinamica_01.png" alt=""> <img vspace="5" hspace="5" src="TrabalhoDinamica_02.png" alt=""> <h2 id="13">Simulac&atilde;o Cenario 2 - Par&acirc;metro de variac&atilde;o - Amplitude da pista [20~115] [m]</h2><pre class="codeinput">Pistas.Cenario = 2;
+indiceAux = 1;
+criaGrafico = true;
+
+<span class="keyword">for</span> amplitude = Pistas.Amplitude : 5 : amplitudeMax
+    [tCenario2,zCenario2] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, Vdesejada, Pistas, Z0(1)), tspan, Z0);
+
+    <span class="comment">% Calcula a tra&ccedil;&atilde;o do operador nos trajetos</span>
+    Toperador2 = calculaTracao(tCenario2, zCenario2, C, rho, A, Vdesejada, Z0(1));
+
+    <span class="comment">% Atualiza a legenda do gr&aacute;fico</span>
+    legendaCenario2{indiceAux} = <span class="string">"Amplitude = "</span> + amplitude;
+
+    <span class="comment">% Plota os gr&aacute;ficos para os cen&aacute;rios</span>
+    plotarGraficos(zCenario2,tCenario2,Toperador2, <span class="string">"Cenario 2 - Amplitude de oscila&ccedil;&atilde;o = "</span>+Pistas.Amplitude+<span class="string">"~"</span>+amplitudeMax+<span class="string">" [m]"</span>,criaGrafico,legendaCenario2);
+
+
+    <span class="keyword">if</span> criaGrafico == true
+        criaGrafico = false;
+    <span class="keyword">end</span>
+
+    Pistas.Amplitude = amplitude;
+
+    energiaAmplitudeCenario2(indiceAux,:) = [zCenario2(end,3), amplitude];
+    indiceAux = indiceAux+1;
+<span class="keyword">end</span>
+
+plotarEnergia(energiaAmplitudeCenario2, <span class="string">"Cen&aacute;rio 2"</span>, <span class="string">'Energia x Amplitude'</span>, <span class="string">'Amplitude [m]'</span>);
+</pre><img vspace="5" hspace="5" src="TrabalhoDinamica_03.png" alt=""> <img vspace="5" hspace="5" src="TrabalhoDinamica_04.png" alt=""> <h2 id="14">Simulac&atilde;o Cenario 3 - Par&acirc;metro de varia&ccedil;&atilde;o - &Acirc;ngulo da pista [1~15] [graus]</h2><pre class="codeinput">Pistas.Cenario = 3;
+indiceAux = 1;
+criaGrafico = true;
+tspan = 0 : 1 : 95;<span class="comment">% Simula por 95 segundos</span>
+
+
+<span class="keyword">for</span> anguloMod = Pistas.AnguloMod : anguloModMax
+    [tCenario3,zCenario3] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, Vdesejada, Pistas, Z0(1)),tspan, Z0);
+
+    <span class="comment">% Calcula a tra&ccedil;&atilde;o do operador nos trajetos</span>
+    Toperador3 = calculaTracao(tCenario3, zCenario3, C, rho, A, Vdesejada, Z0(1));
+
+    <span class="comment">% Atualiza a legenda do gr&aacute;fico</span>
+    legendaCenario3{indiceAux} = <span class="string">"&Acirc;ngulo = |"</span> + anguloMod + <span class="string">"|"</span>;
+
+    <span class="comment">% Plota os gr&aacute;ficos para os cen&aacute;rios</span>
+    plotarGraficos(zCenario3,tCenario3,Toperador3,<span class="string">"Cenario 3 - Angulo de inclina&ccedil;&atilde;o = |"</span>+Pistas.AnguloMod+<span class="string">"~"</span>+anguloModMax+<span class="string">"|"</span>, criaGrafico,legendaCenario3);
+
+    <span class="keyword">if</span> criaGrafico == true
+        criaGrafico = false;
+    <span class="keyword">end</span>
+
+    Pistas.AnguloMod = anguloMod;
+
+    energiaAnguloCenario3(indiceAux,:) = [zCenario3(end,3), anguloMod];
+    indiceAux = indiceAux+1;
+<span class="keyword">end</span>
+
+plotarEnergia(energiaAnguloCenario3, <span class="string">"Cen&aacute;rio 3"</span>, <span class="string">'Energia x Angulo'</span>, <span class="string">'Angulo [graus]'</span>);
+</pre><img vspace="5" hspace="5" src="TrabalhoDinamica_05.png" alt=""> <img vspace="5" hspace="5" src="TrabalhoDinamica_06.png" alt=""> <h2 id="15">Simulac&atilde;o Cenario 4 - Par&acirc;metro de varia&ccedil;&atilde;o - Velocidade do caminh&atilde;o [40~120] [km/h]</h2><pre class="codeinput">Pistas.Cenario = 4;
+indiceAux = 1;
+criaGrafico = true;
+X0 = Pistas.dadosCenario4.dist(1);
+
+
+<span class="keyword">for</span> velCaminhao = vMin : 5 : vMax
+
+    tspan = 0 : 1 : 158e3/(velCaminhao/3.6);<span class="comment">% Simula por X segundos</span>
+    Z0 = [X0 velCaminhao/3.6 0]; <span class="comment">% Estado inicial</span>
+
+
+    [tCenario4,zCenario4] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, velCaminhao/3.6, Pistas, Z0(1)), tspan, Z0);
+
+    <span class="comment">% Calcula a tra&ccedil;&atilde;o do operador nos trajetos</span>
+    Toperador4 = calculaTracao(tCenario4, zCenario4, C, rho, A, velCaminhao/3.6,Z0(1));
+
+    <span class="comment">% Atualiza a legenda do gr&aacute;fico</span>
+    legendaCenario4{indiceAux} = <span class="string">"Velocidade = "</span> + velCaminhao + <span class="string">" [km/h]"</span>;
+
+    <span class="comment">% Plota os gr&aacute;ficos para os cen&aacute;rios</span>
+    plotarGraficos(zCenario4,tCenario4,Toperador4,<span class="string">"Cenario 4 - Velocidade do caminh&atilde;o = "</span>+vMin+<span class="string">"~"</span>+vMax+<span class="string">" km/h"</span>,criaGrafico,legendaCenario4);
+
+    <span class="keyword">if</span> criaGrafico == true
+        criaGrafico = false;
+    <span class="keyword">end</span>
+
+    energiaVelocidadeCenario4(indiceAux,:) = [zCenario4(end,3), velCaminhao];
+    indiceAux = indiceAux+1;
+<span class="keyword">end</span>
+
+plotarEnergia(energiaVelocidadeCenario4, <span class="string">"Cen&aacute;rio 4"</span>, <span class="string">'Energia x Velocidade'</span>, <span class="string">'Velocidade [km/h]'</span>);
+</pre><img vspace="5" hspace="5" src="TrabalhoDinamica_07.png" alt=""> <img vspace="5" hspace="5" src="TrabalhoDinamica_08.png" alt=""> <h2 id="16">Funcoes auxiliares</h2><p>Func&atilde;o auxilliar para plotar os gr&aacute;ficos.</p><pre class="language-matlab">
+<span class="keyword">function</span> plotarEnergia(energiaParametro,tituloJanela,tituloGraf,tituloX)
+<span class="comment">%plotEnergia Plota os graficos de energia</span>
+
+<span class="keyword">if</span> tituloJanela ~= <span class="string">"Cen&aacute;rio 4"</span>
+    figure(<span class="string">'Name'</span>, tituloJanela,<span class="string">'NumberTitle'</span>,<span class="string">'off'</span>);
+    set(gcf,<span class="string">'position'</span>,[10,10,800,600]);
+    plot(energiaParametro(:,2),energiaParametro(:,1));
+    grid <span class="string">on</span>; box <span class="string">on</span>;
+    title(tituloGraf);
+    xlabel(tituloX, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+    ylabel(<span class="string">'Energia [J]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+<span class="keyword">else</span>
+    figure(<span class="string">'Name'</span>, tituloJanela,<span class="string">'NumberTitle'</span>,<span class="string">'off'</span>);
+    set(gcf,<span class="string">'position'</span>,[10,10,800,600]);
+    
+    subplot(1,2,1);
+    plot(energiaParametro(:,2),energiaParametro(:,1));
+    grid <span class="string">on</span>; box <span class="string">on</span>;
+    title(tituloGraf);
+    xlabel(tituloX, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+    ylabel(<span class="string">'Energia [J]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+    
+    <span class="comment">% Densidade volum&eacute;trica do Diesel = 0.85 kg/L  </span>
+    <span class="comment">% Poder calor&iacute;fico inferior do Diesel (PCI) = 43e6 J/kg</span>
+    <span class="comment">% PCI Diesel [J/L] * 30% (Rendimento)</span>
+    pciL = 43e6*0.85*0.3;
+    consumoLitros = 158./(energiaParametro(:,1)/pciL);
+    
+    subplot(1,2,2);
+    plot(energiaParametro(:,2),consumoLitros);
+    grid <span class="string">on</span>; box <span class="string">on</span>;
+    title(<span class="string">"Consumo x Velocidade"</span>);
+    xlabel(tituloX, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+    ylabel(<span class="string">'Consumo de Diesel [km/L]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+<span class="keyword">end</span>
+
+<span class="keyword">end</span>
+
+
+</pre><pre class="language-matlab">
+<span class="keyword">function</span> plotarGraficos(z,t,Toperador,nomeCenario,createFig,legenda)
+<span class="comment">%plotarGraficos Plota os gr&aacute;ficos dos estados fornecidos + Toperador</span>
+holdFigure = false;
+<span class="keyword">if</span> createFig == true
+    figure(<span class="string">'Name'</span>,nomeCenario,<span class="string">'NumberTitle'</span>,<span class="string">'off'</span>);
+    set(gcf,<span class="string">'position'</span>,[10,10,2000,800]);
+    
+<span class="keyword">else</span>
+    holdFigure = true;
+<span class="keyword">end</span>
+
+<span class="keyword">if</span> holdFigure == true
+    hold <span class="string">on</span>;
+<span class="keyword">end</span>
+subplot(2,2,1); hold <span class="string">on</span>;
+plot(t,z(:,3));
+grid <span class="string">on</span>; box <span class="string">on</span>;
+title(<span class="string">'Energia x Tempo'</span>);
+xlabel(<span class="string">'Tempo [s]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+ylabel(<span class="string">'Energia [J]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+
+<span class="keyword">if</span> holdFigure == true
+    hold <span class="string">on</span>;
+<span class="keyword">end</span>
+
+subplot(2,2,2); hold <span class="string">on</span>;
+plot(t,Toperador);
+grid <span class="string">on</span>; box <span class="string">on</span>;
+title(<span class="string">'Toperador  x Tempo'</span>);
+xlabel(<span class="string">'Tempo [s]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+ylabel(<span class="string">'Toperador [N]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+leg = legend(legenda);
+set(leg,<span class="string">'location'</span>,<span class="string">'bestoutside'</span>)
+
+<span class="keyword">if</span> holdFigure == true
+    hold <span class="string">on</span>;
+<span class="keyword">end</span>
+
+subplot(2,2,3); hold <span class="string">on</span>;
+plot(t,z(:,1)); <span class="comment">% X</span>
+grid <span class="string">on</span>; box <span class="string">on</span>;
+title(<span class="string">'Posi&ccedil;&atilde;o do caminh&atilde;o x Tempo'</span>);
+xlabel(<span class="string">'Tempo [s]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+ylabel(<span class="string">'Posicao longitudinal [m]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+
+<span class="keyword">if</span> holdFigure == true
+    hold <span class="string">on</span>;
+<span class="keyword">end</span>
+
+subplot(2,2,4); hold <span class="string">on</span>;
+plot(t,3.6*z(:,2)); <span class="comment">% V</span>
+grid <span class="string">on</span>; box <span class="string">on</span>;
+title(<span class="string">'Velocidade  x Tempo'</span>);
+xlabel(<span class="string">'Tempo [s]'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+ylabel(<span class="string">'Velocidade $[\frac{km}{h}]$'</span>, <span class="string">'Interpreter'</span>, <span class="string">'Latex'</span>,<span class="string">'FontSize'</span>,15);
+
+<span class="keyword">end</span>
+
+
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Trabalho de Cinemática e Dinâmica para Automação e Controle
+% * Leonardo da Silva Costa
+% * João Pedro Correa Argentin
+% * Kelven Cleiton Araújo Brandão
+% * Vinícius Lemos da Silva
+
+%%
+% *Sprinter Chassi - Modelo 2015*
+% 
+% <</home/leonardo/Din/Sprinter.png>>
+% 
+
+%% Inicialização
+
+clear all; close all; clc;
+load stretchDataRJPA.mat;
+
+%% Modelo do caminhão
+% <</home/leonardo/Din/imagemModeloCaminhao.svg>>
+%
+% T é a força de tração, D é a força de resistência aerodinâmica, G é a força peso e N é a força normal.
+%
+% a = d^2x/dt^2, v = dx/dt e x é a posição longitudinal do caminhão. 
+%
+% As constantes m, C, ρ, A e g são massa total, coeficiente de resistência aerodinâmica, 
+%
+% densidade do ar, projeção da área frontal e aceleração da gravidade
+%
+% <</home/leonardo/Din/ModeloCaminhao.svg>>
+
+%% Modelo em espaco de estados do caminhão.
+%
+% <include>modeloCaminhao.m</include>
+%
+
+%% Modelo de consumo
+% <</home/leonardo/Din/ModeloEnergia.svg>>
+
+%% Modelo de piloto
+% <</home/leonardo/Din/ModeloPiloto.svg>>
+
+%% Modelo de controle de tracão do piloto.
+%
+% <include>modeloPiloto.m</include>
+%
+
+%% Classe utilizada para gerenciar o uso das pistas na simulacao.
+%
+% <include>Pista.m</include>
+%
+
+%% Definição dos cenários e variáveis
+tempoMaxSimulacao = 1000; % Tempo máximo de simulacão
+Pistas = Pista;
+Pistas.Cenario   = 1 ; % Cenário Inicial
+Pistas.Angulo    = 1 ; % 1  Grau
+Pistas.Amplitude = 20; % 20 Metros
+Pistas.AnguloMod = 1 ; % 1  Grau
+Pistas.tMax      = tempoMaxSimulacao;
+Pistas.dadosCenario4 = struct('slope',stretchDataRJPA.slope(111:190), 'dist',stretchDataRJPA.dist(111:190));
+                              % Indices 110 - 190 : Primeiro trecho verde
+                              
+vMin = 40 ; % Velocidade mínima do caminhão no cenário 4 [km/h]
+vMax = 120; % Velocidade máxima do caminhão no cenário 4 [km/h]
+                              
+anguloMax    = 20  ; % Angulo    máximo de simulação para o cenário 1
+amplitudeMax = 115 ; % Amplitude máxima de simulação para o cenário 2
+anguloModMax = 15  ; % Angulo    máximo de simulação para o cenário 3
+
+% Inicializacão dos vetores para armazenar a energia consumida 
+energiaAnguloCenario1     = zeros(anguloMax                                  , 2);
+energiaAmplitudeCenario2  = zeros(length(Pistas.Amplitude : 5 : amplitudeMax), 2);
+energiaAnguloCenario3     = zeros(anguloModMax                               , 2);
+energiaVelocidadeCenario4 = zeros(length(vMin:5:vMax)                        , 2);
+indiceAux = 1;
+
+% Parâmetros dos gráficos
+set(0,'DefaultAxesColorOrder',jet(20)); % Muda a cor
+%% Constantes
+C = 0.44065; % Coeficiente de resistencia aerodinamica [kg/m3]
+rho = 1.22;  % Densidade do ar [km/m3]
+A = 6.73615; % Area projetada [m2]
+m = 7000;    % massa do caminhao [kg]
+
+%% Parametros de Integracao
+tspan = 0 : 1 : tempoMaxSimulacao;% Simula por tempoMaxSimulacao segundos
+Vdesejada = 60 / 3.6; % 60 km/h para os cenários 1, 2 e 3
+Z0 = [0 Vdesejada 0]; % Estado inicial
+% z = [Posicao Velocidade Energia]
+
+%% Simulacão Cenario 1 - Parâmetro de variação - Ângulo da pista [1~20] [graus]
+Pistas.Cenario = 1;
+criaGrafico = true;
+
+for angulo = Pistas.Angulo : anguloMax
+    [tCenario1,zCenario1] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, Vdesejada, Pistas, Z0(1)), tspan, Z0);
+    
+    % Calcula a tração do operador nos trajetos
+    Toperador1 = calculaTracao(tCenario1, zCenario1, C, rho, A, Vdesejada, Z0(1));
+    
+    % Atualiza a legenda do gráfico
+    legendaCenario1{indiceAux} = "Ângulo = " + angulo;
+    
+    % Plota os gráficos para os cenários
+    plotarGraficos(zCenario1,tCenario1,Toperador1,"Cenario 1 - Angulo de inclinação = "+Pistas.Angulo+"~"+ anguloMax,criaGrafico,legendaCenario1);
+    
+    if criaGrafico == true
+        criaGrafico = false;
+    end
+    
+    Pistas.Angulo = angulo;
+    
+    energiaAnguloCenario1(indiceAux,:) = [zCenario1(end,3), angulo];
+    indiceAux = indiceAux+1;
+end
+
+plotarEnergia(energiaAnguloCenario1, "Cenário 1", 'Energia x Angulo', 'Angulo [graus]');
+
+%% Simulacão Cenario 2 - Parâmetro de variacão - Amplitude da pista [20~115] [m]
+Pistas.Cenario = 2;
+indiceAux = 1;
+criaGrafico = true;
+
+for amplitude = Pistas.Amplitude : 5 : amplitudeMax
+    [tCenario2,zCenario2] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, Vdesejada, Pistas, Z0(1)), tspan, Z0);
+    
+    % Calcula a tração do operador nos trajetos
+    Toperador2 = calculaTracao(tCenario2, zCenario2, C, rho, A, Vdesejada, Z0(1));
+
+    % Atualiza a legenda do gráfico
+    legendaCenario2{indiceAux} = "Amplitude = " + amplitude;
+                                     
+    % Plota os gráficos para os cenários
+    plotarGraficos(zCenario2,tCenario2,Toperador2, "Cenario 2 - Amplitude de oscilação = "+Pistas.Amplitude+"~"+amplitudeMax+" [m]",criaGrafico,legendaCenario2);
+    
+    
+    if criaGrafico == true
+        criaGrafico = false;
+    end
+    
+    Pistas.Amplitude = amplitude;
+    
+    energiaAmplitudeCenario2(indiceAux,:) = [zCenario2(end,3), amplitude];
+    indiceAux = indiceAux+1;
+end
+
+plotarEnergia(energiaAmplitudeCenario2, "Cenário 2", 'Energia x Amplitude', 'Amplitude [m]');
+
+%% Simulacão Cenario 3 - Parâmetro de variação - Ângulo da pista [1~15] [graus]
+Pistas.Cenario = 3;
+indiceAux = 1;
+criaGrafico = true;
+tspan = 0 : 1 : 95;% Simula por 95 segundos
+
+
+for anguloMod = Pistas.AnguloMod : anguloModMax
+    [tCenario3,zCenario3] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, Vdesejada, Pistas, Z0(1)),tspan, Z0);
+                                     
+    % Calcula a tração do operador nos trajetos
+    Toperador3 = calculaTracao(tCenario3, zCenario3, C, rho, A, Vdesejada, Z0(1));
+
+    % Atualiza a legenda do gráfico
+    legendaCenario3{indiceAux} = "Ângulo = |" + anguloMod + "|";
+    
+    % Plota os gráficos para os cenários
+    plotarGraficos(zCenario3,tCenario3,Toperador3,"Cenario 3 - Angulo de inclinação = |"+Pistas.AnguloMod+"~"+anguloModMax+"|", criaGrafico,legendaCenario3);
+
+    if criaGrafico == true
+        criaGrafico = false;
+    end
+    
+    Pistas.AnguloMod = anguloMod;
+    
+    energiaAnguloCenario3(indiceAux,:) = [zCenario3(end,3), anguloMod];
+    indiceAux = indiceAux+1;
+end
+
+plotarEnergia(energiaAnguloCenario3, "Cenário 3", 'Energia x Angulo', 'Angulo [graus]');
+
+%% Simulacão Cenario 4 - Parâmetro de variação - Velocidade do caminhão [40~120] [km/h]
+Pistas.Cenario = 4;
+indiceAux = 1;
+criaGrafico = true;
+X0 = Pistas.dadosCenario4.dist(1);
+
+
+for velCaminhao = vMin : 5 : vMax
+    
+    tspan = 0 : 1 : 158e3/(velCaminhao/3.6);% Simula por X segundos
+    Z0 = [X0 velCaminhao/3.6 0]; % Estado inicial
+
+
+    [tCenario4,zCenario4] = ode45(@(t,z)modeloCaminhao(t, z, C, rho, A, m, velCaminhao/3.6, Pistas, Z0(1)), tspan, Z0);
+                                     
+    % Calcula a tração do operador nos trajetos
+    Toperador4 = calculaTracao(tCenario4, zCenario4, C, rho, A, velCaminhao/3.6,Z0(1));
+
+    % Atualiza a legenda do gráfico
+    legendaCenario4{indiceAux} = "Velocidade = " + velCaminhao + " [km/h]";
+    
+    % Plota os gráficos para os cenários
+    plotarGraficos(zCenario4,tCenario4,Toperador4,"Cenario 4 - Velocidade do caminhão = "+vMin+"~"+vMax+" km/h",criaGrafico,legendaCenario4);
+
+    if criaGrafico == true
+        criaGrafico = false;
+    end
+        
+    energiaVelocidadeCenario4(indiceAux,:) = [zCenario4(end,3), velCaminhao];
+    indiceAux = indiceAux+1;
+end
+
+plotarEnergia(energiaVelocidadeCenario4, "Cenário 4", 'Energia x Velocidade', 'Velocidade [km/h]');
+
+%% Funcoes auxiliares
+% Funcão auxilliar para plotar os gráficos.
+%
+% <include>plotarEnergia.m</include>
+%
+% <include>plotarGraficos.m</include>
+%
+##### SOURCE END #####
+--></body></html>
